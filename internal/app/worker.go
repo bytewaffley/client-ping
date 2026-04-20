@@ -7,9 +7,13 @@ import (
 	"github.com/wafley/client-ping/internal/service"
 )
 
+type NotionClient interface {
+    SendToNotion(model.ContactEntry) error
+}
+
 type Dispatcher struct {
-	notionSvc *service.NotionService
-	JobQueue  chan model.ContactEntry
+    notionSvc NotionClient
+    JobQueue  chan model.ContactEntry
 }
 
 func NewDispatcher(svc *service.NotionService) *Dispatcher {
