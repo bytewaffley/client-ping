@@ -1,6 +1,6 @@
 # Go-Notion Contact Bridge
 
-A high-performance, asynchronous backend service built with **Go** to bridge website contact forms with **Notion Databases**. This project is part of my Go Learning Journey Capstone Project.
+Client Ping is a simple `third-party API` for handling contact forms on portfolios and websites. It lets developers receive messages without building a backend, with support for validation and notifications via email or webhooks.
 
 ---
 
