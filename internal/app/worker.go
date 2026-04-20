@@ -2,6 +2,7 @@ package app
 
 import (
 	"log"
+	"time"
 
 	"github.com/wafley/client-ping/internal/model"
 	"github.com/wafley/client-ping/internal/service"
@@ -37,6 +38,9 @@ func (d *Dispatcher) Run() {
 				} else {
 					log.Printf("Worker #%d SUCCESS: Entry synced to Notion\n", workerID)
 				}
+
+				// Give a 350ms pause to avoid hitting the Notion limit (3 req/sec)
+				time.Sleep(350 * time.Millisecond)
 			}
 		}(i)
 	}
