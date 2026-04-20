@@ -12,17 +12,19 @@ import (
 type NotionService struct {
 	Token      string
 	DatabaseID string
+	BaseURL    string
 }
 
 func NewNotionService(token, dbID string) *NotionService {
 	return &NotionService{
 		Token:      token,
 		DatabaseID: dbID,
+		BaseURL:    "https://api.notion.com/v1/pages", // Default URL
 	}
 }
 
 func (s *NotionService) SendToNotion(entry model.ContactEntry) error {
-	url := "https://api.notion.com/v1/pages"
+	url := s.BaseURL
 
 	// This payload structure is customized according to the properties in your Notion database.
 	payload := map[string]interface{}{
