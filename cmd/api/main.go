@@ -30,8 +30,8 @@ func main() {
 
 	// Routing
 	mux := http.NewServeMux()
-	// mux.HandleFunc("POST /api/v1/contact", contactHandle.SubmitContact)
-	mux.HandleFunc("GET /api/v1/health", func(w http.ResponseWriter, r *http.Request) {
+	// mux.HandleFunc("POST /api/contact", contactHandle.SubmitContact)
+	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		fmt.Fprintln(w, "OK")
 	})
