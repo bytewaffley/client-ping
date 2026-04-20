@@ -11,30 +11,53 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
+	"github.com/wafley/client-ping/internal/app"
+	"github.com/wafley/client-ping/internal/handler"
+	"github.com/wafley/client-ping/internal/service"
 )
+
+func loadEnv() {
+	if err := godotenv.Load(".env"); err != nil {
+		log.Println("No .env file, relying on system environment variables")
+	}
+}
 
 func main() {
 	// Load Environment Variables
-	if err := godotenv.Load(); err != nil {
-		log.Println("Info: .env file not found, using system env")
-	}
+	loadEnv()
 
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "3030"
-	}
+	// Get values ​​from Environment after godotenv is loaded
+    port := os.Getenv("PORT")
+    if port == "" {
+        port = "3030"
+    }
 
-	// Inisialisasi Service & Handler
-	// notionSvc := service.NewNotionService()
-	// contactHandle := handler.NewContactHandler(notionSvc)
+    notionToken := os.Getenv("NOTION_TOKEN")
+    notionDbID := os.Getenv("NOTION_DATABASE_ID")
 
-	// Routing
-	mux := http.NewServeMux()
-	// mux.HandleFunc("POST /api/contact", contactHandle.SubmitContact)
-	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		fmt.Fprintln(w, "OK")
-	})
+    // Basic validation so that the program does not run if the token is empty
+    if notionToken == "" || notionDbID == "" {
+        log.Fatal("NOTION_TOKEN dan NOTION_DATABASE_ID harus diisi di .env")
+    }
+
+    // --- WIRING INITIALIZATION --- //
+    // Service (Secret inject from main)
+    notionSvc := service.NewNotionService(notionToken, notionDbID)
+
+    // Dispatcher (Connect service to worker, then run it!)
+    dispatcher := app.NewDispatcher(notionSvc)
+    dispatcher.Run() // PENTING: Worker mulai jalan di background
+
+    // Handler (Give dispatcher to handler)
+    contactHandle := handler.NewContactHandler(dispatcher)
+
+    // --- ROUTING --- //
+    mux := http.NewServeMux()
+    mux.HandleFunc("POST /api/contact", contactHandle.SubmitContact)
+    mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
+        w.WriteHeader(http.StatusOK)
+        fmt.Fprintln(w, "OK")
+    })
 
 	// Server Cofiguration
 	server := &http.Server{
@@ -56,7 +79,7 @@ func main() {
 		}
 	}()
 
-	// Menunggu sinyal berhenti
+	// Waiting for the stop signal
 	<-done
 	fmt.Println("\nStopping the server...")
 
