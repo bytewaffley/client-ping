@@ -1,13 +1,13 @@
 # Go-Notion Contact Bridge
 
-![Version](https://img.shields.io/github/v/release/wafley/client-ping)
-![License](https://img.shields.io/github/license/wafley/client-ping)
-![Issues](https://img.shields.io/github/issues/wafley/client-ping)
-![Pull Requests](https://img.shields.io/github/issues-pr/wafley/client-ping)
-![Last Commit](https://img.shields.io/github/last-commit/wafley/client-ping)
-![Go Version](https://img.shields.io/github/go-mod/go-version/wafley/client-ping)
-![Code Size](https://img.shields.io/github/languages/code-size/wafley/client-ping)
-![Contributors](https://img.shields.io/github/contributors/wafley/client-ping)
+![Version](https://img.shields.io/github/v/release/bytewaffley/client-ping)
+![License](https://img.shields.io/github/license/bytewaffley/client-ping)
+![Issues](https://img.shields.io/github/issues/bytewaffley/client-ping)
+![Pull Requests](https://img.shields.io/github/issues-pr/bytewaffley/client-ping)
+![Last Commit](https://img.shields.io/github/last-commit/bytewaffley/client-ping)
+![Go Version](https://img.shields.io/github/go-mod/go-version/bytewaffley/client-ping)
+![Code Size](https://img.shields.io/github/languages/code-size/bytewaffley/client-ping)
+![Contributors](https://img.shields.io/github/contributors/bytewaffley/client-ping)
 [![Follow @wafley](https://img.shields.io/badge/Follow-%40wafley-blue?style=social&logo=github)](https://github.com/wafley)
 
 **Go-Notion Contact Bridge** (Internal Project: _Client Ping_) is an efficient third-party API service designed to handle contact forms on portfolio or static websites. This service bridges frontend submissions directly to a Notion database asynchronously using a robust concurrency system.
